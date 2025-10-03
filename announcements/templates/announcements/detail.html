@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{%block title%}{{ announcement.title }}{%endblock%}
+{%block content%}
+<h1>{{ announcement.title }}</h1>
+<p id="content">{{ announcement.content|truncatechars:200 }}</p>
+<button id="toggleBtn">Read more</button>
+
+<script>
+    const fullContent = '{{ announcement.content | escapejs}}';
+    const truncated = '{{ announcement.content | truncatechars:200 | escapejs}}';
+    const contentE1 = document.getElementById("content");
+    const btn = document.getElementById("toggleBtn");
+
+    let expanded = false;
+    btn.addEventListener("click", () => {
+        expanded = !expanded;
+        contentE1.textContent = expanded ? fullContent : truncated;
+        btn.textContent = expanded ? "Show less" : "Read more";
+    });
+</script>
+{%endblock%}
